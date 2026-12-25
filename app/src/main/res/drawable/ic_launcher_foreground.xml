@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Gilded Tarot Shield -->
+    <path
+        android:fillColor="#FF161224"
+        android:strokeColor="#FFD4AF37"
+        android:strokeWidth="3.2"
+        android:pathData="M54,23L77,32V55C77,70 67,81 54,87C41,81 31,70 31,55V32Z" />
+    <!-- Inner filigree border -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFF7E396"
+        android:strokeWidth="1.2"
+        android:pathData="M54,28L72,35V54.5C72,66.5 64,75.5 54,80.5C44,75.5 36,66.5 36,54.5V35Z" />
+    <!-- Arcane Rune Star -->
+    <path
+        android:fillColor="#FFF59E0B"
+        android:pathData="M54,35L57.5,48.5L70,53L57.5,57.5L54,73L50.5,57.5L38,53L50.5,48.5Z" />
+    <path
+        android:fillColor="#FFFEF3C7"
+        android:pathData="M54,44L56,51L62,53L56,55L54,62L52,55L46,53L52,51Z" />
+</vector>

@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">燼塔秘典</string>
+    <string name="app_subtitle">鎏金秘典・牌組構築爬塔</string>
+
+    <!-- Navigation & Common -->
+    <string name="action_continue_climb">繼續攀登</string>
+    <string name="action_new_run">開啟新冒險</string>
+    <string name="action_grimoire">秘典圖鑑</string>
+    <string name="action_rules">規則說明</string>
+    <string name="action_history">戰績紀錄</string>
+    <string name="action_settings">設定</string>
+    <string name="action_back">返回</string>
+    <string name="action_close">關閉</string>
+    <string name="action_retry">重試</string>
+    <string name="action_skip">跳過</string>
+    <string name="action_take">領取戰利品</string>
+    <string name="action_leave">離開商店</string>
+    <string name="action_confirm">確認</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_end_turn">結束回合</string>
+    <string name="action_play_again">再次攀登</string>
+    <string name="action_return_title">返回聖殿主頁</string>
+    <string name="action_share_result">分享戰績</string>
+
+    <!-- Title & Difficulty -->
+    <string name="diff_easy">初階學徒</string>
+    <string name="diff_easy_hint">敵人較柔和</string>
+    <string name="diff_normal">秘儀行者</string>
+    <string name="diff_normal_hint">標準攀塔體驗</string>
+    <string name="diff_hard">灰燼試煉</string>
+    <string name="diff_hard_hint">強敵環伺</string>
+    <string name="title_best_score">最高分：%1$d</string>
+    <string name="title_no_record">尚無紀錄</string>
+    <string name="title_saved_badge">第 %1$d 章・第 %2$d 層・%3$d/%4$d 生命</string>
+    <string name="title_stats_line">冒險 %1$d 次・通關 %2$d 次・擊殺 %3$d</string>
+    <string name="title_overwrite_title">捨棄進行中的存檔？</string>
+    <string name="title_overwrite_body">在此難度開始新局，將覆蓋您位於第 %1$d 章第 %2$d 層的冒險進度。</string>
+
+    <!-- Acts -->
+    <string name="act_label">第 %1$d 章</string>
+    <string name="act_name_1">幽沼古林</string>
+    <string name="act_name_2">秘儀荒塔</string>
+    <string name="act_name_3">餘燼聖殿</string>
+    <string name="floor_label">第 %1$d / %2$d 層</string>
+
+    <!-- Node Kinds -->
+    <string name="node_fight">戰鬥</string>
+    <string name="node_elite">菁英</string>
+    <string name="node_rest">營火</string>
+    <string name="node_shop">商人</string>
+    <string name="node_chest">寶箱</string>
+    <string name="node_event">神秘事件</string>
+    <string name="node_boss">首領</string>
+
+    <!-- Combat & HUD -->
+    <string name="hud_deck_count">牌組 %1$d</string>
+    <string name="hud_draw_pile">抽牌 %1$d</string>
+    <string name="hud_discard_pile">棄牌 %1$d</string>
+    <string name="hud_exhaust_pile">消耗 %1$d</string>
+    <string name="hud_turn_label">第 %1$d 回合</string>
+    <string name="combat_tap_target">點擊敵人或拖曳卡牌施放</string>
+    <string name="combat_tap_confirm">再點一次卡牌或上拉施放</string>
+    <string name="combat_not_enough_energy">能量不足</string>
+    <string name="combat_all_foes">全體敵人</string>
+    <string name="card_type_atk">攻擊</string>
+    <string name="card_type_skl">技能</string>
+    <string name="card_type_pow">能力</string>
+    <string name="card_type_curse">詛咒</string>
+    <string name="card_exhaust_tag">每戰限一次</string>
+    <string name="card_innate_tag">固有</string>
+    <string name="card_retain_tag">保留</string>
+    <string name="card_unplayable_tag">無法打出</string>
+    <string name="card_upgraded_preview">升級預覽</string>
+
+    <!-- Card Effect Lines -->
+    <string name="fx_dmg">造成 %1$d 傷害</string>
+    <string name="fx_dmg_multi">造成 %1$d ×%2$d 傷害</string>
+    <string name="fx_dmg_aoe">全體 %1$d 傷害</string>
+    <string name="fx_dmg_aoe_multi">全體 %1$d ×%2$d 傷害</string>
+    <string name="fx_blk">獲得 %1$d 格擋</string>
+    <string name="fx_burn">附加 %1$d 灼燒</string>
+    <string name="fx_burn_aoe">全體 %1$d 灼燒</string>
+    <string name="fx_weak">附加 %1$d 虛弱</string>
+    <string name="fx_weak_aoe">全體 %1$d 虛弱</string>
+    <string name="fx_expo">附加 %1$d 易傷</string>
+    <string name="fx_draw">抽 %1$d 張牌</string>
+    <string name="fx_en">+%1$d 能量</string>
+    <string name="fx_heal">回復 %1$d 生命</string>
+    <string name="fx_self">自損 %1$d 生命</string>
+    <string name="fx_might">力量 +%1$d</string>
+    <string name="fx_fort">每回合 +%1$d 格擋</string>
+    <string name="fx_pyre">每回合全體 +%1$d 灼燒</string>
+    <string name="fx_dmg_from_block">造成等同格擋傷害 (%1$d)</string>
+    <string name="fx_dmg_from_block_base">造成等同目前格擋傷害</string>
+    <string name="fx_double_burn">目標灼燒層數翻倍</string>
+    <string name="fx_trigger_burn">立刻觸發灼燒傷害</string>
+    <string name="fx_blood_pact">自傷時 +%1$d 力量並抽 1 牌</string>
+    <string name="fx_momentum">每出 3 牌：+1 能、+%1$d 擋</string>
+    <string name="fx_burn_bonus">目標灼燒時 +%1$d 傷並抽 1</string>
+    <string name="fx_retain_block">保留現有格擋</string>
+    <string name="fx_execute_double">半血或易傷時傷害翻倍</string>
+    <string name="fx_envenom">出攻擊牌附加 %1$d 灼燒與 %1$d 擋</string>
+    <string name="fx_arcane_flow">每回合額外抽 %1$d 牌、+%2$d 擋</string>
+    <string name="fx_end_turn_burn">留手結束回合時自損 %1$d 血</string>
+
+    <!-- Card Names (24) -->
+    <string name="card_strike">斬擊</string>
+    <string name="card_guard">堅守</string>
+    <string name="card_ember">餘燼</string>
+    <string name="card_cleave">橫掃</string>
+    <string name="card_twin">雙影斬</string>
+    <string name="card_bash">重擊</string>
+    <string name="card_jab">疾刺</string>
+    <string name="card_brace">鐵壁</string>
+    <string name="card_sidestep">靈步</string>
+    <string name="card_insight">洞察</string>
+    <string name="card_surge">湧動</string>
+    <string name="card_hex">厄咒</string>
+    <string name="card_inferno">煉獄</string>
+    <string name="card_kindle">燃魂</string>
+    <string name="card_bulwark">堡壘</string>
+    <string name="card_rage">狂怒</string>
+    <string name="card_flurry">連襲</string>
+    <string name="card_smite">天罰</string>
+    <string name="card_mend">癒合</string>
+    <string name="card_riposte">反擊</string>
+    <string name="card_blight">凋零</string>
+    <string name="card_reckless">捨身</string>
+    <string name="card_pyre">薪火祭壇</string>
+    <string name="card_rally">振奮</string>
+    <string name="card_shieldslam">盾擊</string>
+    <string name="card_detonate">餘燼引爆</string>
+    <string name="card_bloodpact">血怒共鳴</string>
+    <string name="card_bloodlet">燃血</string>
+    <string name="card_momentum">連擊律動</string>
+    <string name="card_catalyst">烈焰連鎖</string>
+    <string name="card_aegis">聖盾姿態</string>
+    <string name="card_execute">處決</string>
+    <string name="card_phantomstep">幻影突襲</string>
+    <string name="card_backstab">背刺</string>
+    <string name="card_envenom">淬毒刃</string>
+    <string name="card_starfall">星墜</string>
+    <string name="card_chronoshift">時序偏移</string>
+    <string name="card_arcaneflow">秘法湧流</string>
+    <string name="card_burnscar">焦炭烙印</string>
+    <string name="card_doubt">迷惘詛咒</string>
+
+    <!-- Foe Names (13) -->
+    <string name="foe_slime">沼澤史萊姆</string>
+    <string name="foe_raider">荒野劫匪</string>
+    <string name="foe_bats">洞窟蝠群</string>
+    <string name="foe_cultist">秘教徒</string>
+    <string name="foe_knight">墮落騎士</string>
+    <string name="foe_witch">沼澤女巫</string>
+    <string name="foe_golem">符文石像</string>
+    <string name="foe_wraith">怨靈</string>
+    <string name="foe_drake">餘燼幼龍</string>
+    <string name="foe_sentinel">秘銀哨兵</string>
+    <string name="foe_king">虛空之王</string>
+    <string name="foe_hag">雙面巫母</string>
+    <string name="foe_titan">灰燼泰坦</string>
+
+    <!-- Relic Names & Descriptions (10) -->
+    <string name="relic_whetstone_name">磨刀石</string>
+    <string name="relic_whetstone_desc">每場戰鬥開始時獲得 1 點力量。</string>
+    <string name="relic_oak_name">橡木盾</string>
+    <string name="relic_oak_desc">每場戰鬥開始時獲得 8 點格擋。</string>
+    <string name="relic_lantern_name">引路提燈</string>
+    <string name="relic_lantern_desc">戰鬥第一回合額外獲得 1 點能量。</string>
+    <string name="relic_satchel_name">旅者皮囊</string>
+    <string name="relic_satchel_desc">戰鬥第一回合額外抽 2 張牌。</string>
+    <string name="relic_phoenix_name">鳳凰之羽</string>
+    <string name="relic_phoenix_desc">每場戰鬥獲勝後回復 6 點生命。</string>
+    <string name="relic_coal_name">熾熱火炭</string>
+    <string name="relic_coal_desc">卡牌施加的灼燒層數額外 +1。</string>
+    <string name="relic_thorn_name">荊棘鎖甲</string>
+    <string name="relic_thorn_desc">每次遭受敵人攻擊時，反彈 3 點傷害。</string>
+    <string name="relic_crown_name">餘燼王冠</string>
+    <string name="relic_crown_desc">每回合額外獲得 1 點能量。</string>
+    <string name="relic_idol_name">黃金神像</string>
+    <string name="relic_idol_desc">戰鬥獎勵獲得的金幣提高 25%。</string>
+    <string name="relic_hexstone_name">厄咒魔石</string>
+    <string name="relic_hexstone_desc">戰鬥開始時，全體敵人獲得 1 層虛弱。</string>
+    <string name="relic_oathbreaker_name">破誓王冠</string>
+    <string name="relic_oathbreaker_desc">每回合 +1 能量且開局 +1 力量，但營火無法再回復生命。</string>
+    <string name="relic_greed_chalice_name">貪婪聖杯</string>
+    <string name="relic_greed_chalice_desc">每回合 +1 能量且戰鬥金幣 +40%，但全體敵人開局多 1 點力量。</string>
+    <string name="relic_eternal_vault_name">永固秘匣</string>
+    <string name="relic_eternal_vault_desc">你的格擋於回合結束不再歸零（最高保留 35 點）。</string>
+
+    <!-- Status Tooltips -->
+    <string name="stat_burn_name">灼燒</string>
+    <string name="stat_burn_desc">回合開始時受到等同層數的傷害，隨後層數減 1。</string>
+    <string name="stat_weak_name">虛弱</string>
+    <string name="stat_weak_desc">攻擊傷害降低 25%，回合結束時層數減 1。</string>
+    <string name="stat_expo_name">易傷</string>
+    <string name="stat_expo_desc">承受的攻擊傷害提高 50%，回合結束時層數減 1。</string>
+    <string name="stat_might_name">力量</string>
+    <string name="stat_might_desc">本場戰鬥中，每次攻擊傷害提高等同層數的數值。</string>
+    <string name="stat_fort_name">壁壘</string>
+    <string name="stat_fort_desc">每回合開始時自動獲得等同層數的格擋。</string>
+    <string name="stat_pyre_name">薪火</string>
+    <string name="stat_pyre_desc">每回合開始時對全體存活敵人施加等同層數的灼燒。</string>
+
+    <!-- Between Fights -->
+    <string name="reward_title">戰利品</string>
+    <string name="reward_gold_banner">+%1$d 金幣</string>
+    <string name="reward_pick_card">選擇一張卡牌納入牌組</string>
+    <string name="reward_chest_hint">收下秘寶，繼續向上攀登。</string>
+
+    <string name="rest_title">聖所營火</string>
+    <string name="rest_subtitle">在微光中休養傷勢，或以火光鍛造升級一張符文卡。</string>
+    <string name="rest_heal_title">歇息療傷</string>
+    <string name="rest_heal_desc">回復 %1$d 點生命（最大生命的 30%%）</string>
+    <string name="rest_upgrade_title">符文鍛造</string>
+    <string name="rest_upgrade_desc">永久強化牌組中的一張卡牌</string>
+    <string name="rest_choose_upgrade">選擇要強化的卡牌</string>
+    <string name="rest_all_upgraded">牌組中所有卡牌均已強化</string>
+
+    <string name="shop_title">流浪商人</string>
+    <string name="shop_cards_section">秘典卡牌</string>
+    <string name="shop_relic_section">珍稀遺物</string>
+    <string name="shop_remove_title">淨化移牌</string>
+    <string name="shop_remove_desc">永久移除牌組中 1 張卡牌・%1$d 金幣</string>
+    <string name="shop_remove_done">此商店已使用過移牌服務</string>
+    <string name="shop_remove_min">牌組須多於 5 張才可移除</string>
+    <string name="shop_choose_remove">選擇要移除的卡牌</string>
+    <string name="shop_gold_price">%1$d 金</string>
+
+    <string name="mystery_title">命運降臨</string>
+    <string name="mystery_gold">你在遺跡中拾獲錢袋：獲得 60 金幣。</string>
+    <string name="mystery_heal">古老的治癒之泉湧現：回復 15 點生命。</string>
+    <string name="mystery_upgrade">符文綻放光芒：「%1$s」已獲得強化！</string>
+    <string name="mystery_upgrade_generic">符文綻放光芒：一張卡牌已獲得強化！</string>
+    <string name="mystery_relic">觸發機關的秘寶！獲得「%1$s」，但損失 8 點生命。</string>
+    <string name="mystery_hurt">上方落石襲來：損失 6 點生命。</string>
+
+    <string name="result_won_title">灰燼泰坦隕落</string>
+    <string name="result_won_subtitle">你成功征服三章秘塔，成為符文守望者。</string>
+    <string name="result_lost_title">攀登止步</string>
+    <string name="result_lost_subtitle">你的餘燼在第 %1$d 章熄滅。</string>
+    <string name="result_score_total">最終得分</string>
+    <string name="result_new_best">刷新最高紀錄！</string>
+    <string name="result_kills">擊敗敵人：%1$d</string>
+    <string name="result_gold">持有金幣：%1$d</string>
+    <string name="result_share_won">燼塔秘典 Runeward・征服全部三章・%1$d 分</string>
+    <string name="result_share_lost">燼塔秘典 Runeward・止步第 %1$d 章・%2$d 分</string>
+
+    <!-- Deck Inspector & Grimoire -->
+    <string name="inspector_tab_deck">完整牌組</string>
+    <string name="inspector_tab_draw">抽牌堆</string>
+    <string name="inspector_tab_discard">棄牌堆</string>
+    <string name="inspector_tab_exhaust">消耗堆</string>
+    <string name="inspector_empty">此牌堆目前為空。</string>
+    <string name="grimoire_title">秘典圖鑑</string>
+    <string name="grimoire_tab_cards">卡牌 (40)</string>
+    <string name="grimoire_tab_relics">遺物 (13)</string>
+    <string name="grimoire_tab_foes">魔物誌 (13)</string>
+    <string name="grimoire_show_upgraded">預覽強化版 (+)</string>
+    <string name="grimoire_foe_hp">基礎生命：%1$d</string>
+
+    <!-- Settings -->
+    <string name="settings_title">設定</string>
+    <string name="settings_language">顯示語言</string>
+    <string name="settings_lang_system">跟隨系統</string>
+    <string name="settings_lang_zh">繁體中文</string>
+    <string name="settings_lang_en">English</string>
+    <string name="settings_theme">視覺主題</string>
+    <string name="settings_theme_dark">暗夜秘典</string>
+    <string name="settings_theme_light">古卷羊皮紙</string>
+    <string name="settings_audio_section">回饋與舒適度</string>
+    <string name="settings_sound">音效</string>
+    <string name="settings_bgm">暗黑背景音樂（BGM）</string>
+    <string name="settings_haptics">觸覺震動</string>
+    <string name="settings_reduced_motion">減少動態效果</string>
+    <string name="settings_clear_data">清除所有存檔與紀錄</string>
+    <string name="settings_clear_confirm">此操作將永久刪除所有進行中的冒險存檔與最高分紀錄。</string>
+
+    <!-- Loading / Error States -->
+    <string name="state_loading">刻劃符文中…</string>
+    <string name="state_error_generic">無法讀取秘典卷軸，請重試。</string>
+
+    <!-- Rules & How to Play -->
+    <string name="rules_title">遊戲規則與指南</string>
+    <string name="rules_sec_climb_title">一、三章攀塔目標</string>
+    <string name="rules_sec_climb_body">全程共 3 個章節、每章 8 層地圖，最終目標為擊敗第 3 章頂端的「灰燼泰坦」。每章第 7 層固定為營火，第 8 層為該章首領。擊敗第 1、2 章首領後，將回復 60% 已損生命並優先獲得「餘燼王冠」（每回合 +1 能量）。每次出牌與移動都會即時自動存檔。</string>
+    <string name="rules_sec_combat_title">二、戰鬥規則與操作</string>
+    <string name="rules_sec_combat_body">• 每回合開始獲得基礎 3 點能量並抽 5 張牌（手牌上限 10 張；抽牌堆空時自動洗回棄牌堆）。\n• 格擋可抵銷敵方攻擊傷害，於下回合開始歸零（除非擁有「壁壘」）。\n• 兩種出牌方式：① 按住卡牌往上拖曳（單體卡可拖向敵人顯示金色瞄準弧線）；② 點一下預覽卡牌，再點敵人或再點一次卡牌施放。\n• 標示「每戰限一次」的能力卡（POW）與消耗卡使用後會移至消耗堆。\n• 隨時可點擊頂部「牌組」或底部「抽牌／棄牌／消耗堆」檢視牌庫。</string>
+    <string name="rules_sec_status_title">三、六種狀態效果</string>
+    <string name="rules_sec_nodes_title">四、地圖節點說明</string>
+    <string name="rules_node_fight_desc">一般遭遇戰，勝利後獲得金幣與三選一卡牌。</string>
+    <string name="rules_node_elite_desc" formatted="false">強敵遭遇戰（生命 +50%、攻擊與格擋 +25%），勝利必得高稀有度獎勵與遺物。</string>
+    <string name="rules_node_rest_desc">選擇回復 30% 最大生命，或永久強化 1 張卡牌（數值 ×1.35 進位；虛弱／易傷／純抽牌／純能量則 +1）。</string>
+    <string name="rules_node_shop_desc">購買卡牌、珍稀遺物（150 金）、煉金藥水（50 金）或淨化移牌 1 次（75 金，需牌組多於 5 張）。</string>
+    <string name="rules_node_chest_desc">免費獲得金幣、戰術藥水與一件未持有的遺物。</string>
+    <string name="rules_node_event_desc">多選一塔羅命運事件（鮮血祭壇、煉金師、虛空鏡像、暗影交易等），自由權衡風險與報酬。</string>
+    <string name="rules_node_boss_desc">章節守關首領：第 1 章虛空之王、第 2 章雙面巫母、第 3 章灰燼泰坦。</string>
+    <string name="rules_sec_score_title">五、分數計算公式</string>
+    <string name="rules_sec_score_body">總分 ＝ 章節 × 600 ＋ 樓層 × 60 ＋ 擊殺數 × 20 ＋ 持有金幣 ＋ 通關獎勵（5,000 ＋ 剩餘生命 × 30）。</string>
+
+    <!-- Daily Challenge, Endless Mode & History -->
+    <string name="daily_title">每日種子試煉</string>
+    <string name="daily_subtitle">%1$s・每日固定秘塔與牌池</string>
+    <string name="daily_best">今日最高：%1$d 分</string>
+    <string name="daily_cleared">今日通關</string>
+    <string name="daily_resume">繼續今日試煉</string>
+    <string name="daily_play">挑戰今日試煉</string>
+    <string name="endless_cta">踏入無盡深淵（第 4 章＋）</string>
+    <string name="endless_badge">無盡</string>
+    <string name="endless_highest">無盡最高：第 %1$d 章</string>
+    <string name="history_title">攀塔戰績錄</string>
+    <string name="history_empty">尚無已完成的攀塔紀錄。完成任意冒險後，您的最終牌組與遺物將銘刻於此。</string>
+    <string name="history_won_tag">征服通關</string>
+    <string name="history_lost_tag">攀登止步</string>
+    <string name="history_daily_tag">每日</string>
+    <string name="history_act_floor">第 %1$d 章・第 %2$d 層</string>
+    <string name="history_deck_title">最終牌組（%1$d 張）</string>
+    <string name="history_relics_title">持有遺物（%1$d 件）</string>
+
+    <!-- Potions (5) -->
+    <string name="potion_belt_title">藥水腰帶</string>
+    <string name="potion_use">飲用</string>
+    <string name="potion_discard">丟棄</string>
+    <string name="potion_claim">收下藥水</string>
+    <string name="potion_belt_full">腰帶已滿 (3/3)</string>
+    <string name="potion_combat_only">僅限戰鬥中使用。</string>
+    <string name="potion_fire_name">烈焰藥水</string>
+    <string name="potion_fire_desc">對鎖定敵人直接造成 20 點傷害（不耗能量）。</string>
+    <string name="potion_block_name">鐵壁藥水</string>
+    <string name="potion_block_desc">立刻獲得 12 點格擋。</string>
+    <string name="potion_might_name">狂力靈藥</string>
+    <string name="potion_might_desc">本場戰鬥獲得 +3 力量。</string>
+    <string name="potion_swift_name">迅捷水銀</string>
+    <string name="potion_swift_desc">立刻抽 3 張牌並獲得 +1 能量。</string>
+    <string name="potion_vital_name">生命藥劑</string>
+    <string name="potion_vital_desc">立刻回復 20 點生命（任何時候皆可飲用）。</string>
+    <string name="shop_potion_section">煉金藥劑</string>
+
+    <!-- Branching Tarot Events (8) -->
+    <string name="event_banner">命運塔羅遭遇</string>
+    <string name="ev_blood_altar_title">鮮血祭壇</string>
+    <string name="ev_blood_altar_desc">黑曜石祭壇在雙燭紅光下微微搏動，渴望以代價換取失落的符文力量。</string>
+    <string name="ev_blood_altar_opt1">獻祭鮮血（−12 生命 → 隨機強化 2 張卡牌）</string>
+    <string name="ev_blood_altar_opt2">奉上金幣（−50 金 → 回復 25 生命）</string>
+    <string name="ev_blood_altar_opt3">轉身離去（平安無事）</string>
+
+    <string name="ev_reliquary_title">禁忌秘匣</string>
+    <string name="ev_reliquary_desc">纏滿荊棘鎖鏈的鎏金寶匣低鳴著古老魔力，鎖扣上滲出詭異毒霧。</string>
+    <string name="ev_reliquary_opt1">強行撬開（−10 生命 → 獲得一件未持有遺物）</string>
+    <string name="ev_reliquary_opt2">搜刮外圍散落金幣（安全獲得 45 金）</string>
+
+    <string name="ev_alchemist_title">流浪煉金師</string>
+    <string name="ev_alchemist_desc">披著兜帽的煉金術士展開絲絨布捲，露出一排閃爍寶石微光的藥瓶。</string>
+    <string name="ev_alchemist_opt1">購買秘藥組（−40 金 → 獲得 2 瓶隨機藥水）</string>
+    <string name="ev_alchemist_opt2" formatted="false">試飲實驗藥劑（50% +20 生命與藥水 / 50% −8 生命但 +6 最大生命）</string>
+    <string name="ev_alchemist_opt3">禮貌謝絕</string>
+
+    <string name="ev_spring_title">古樹靈泉</string>
+    <string name="ev_spring_desc">刻滿符文的石盆中湧出翡翠色泉水，幽暗古林頓時瀰漫溫潤生機。</string>
+    <string name="ev_spring_opt1">痛飲靈泉（回復 30% 最大生命）</string>
+    <string name="ev_spring_opt2">以泉淬體（永久 +8 最大生命並回復 8 生命）</string>
+
+    <string name="ev_forge_title">餘燼鍛爐</string>
+    <string name="ev_forge_desc">廢棄密室中的幽火鐵砧散發熾白光芒，火星向你的秘典卡牌躍動。</string>
+    <string name="ev_forge_opt1">烈火洗禮（−6 生命 → 隨機強化 2 張卡牌）</string>
+    <string name="ev_forge_opt2">謹慎鍛造（無傷隨機強化 1 張卡牌）</string>
+
+    <string name="ev_vault_title">失落錢庫</string>
+    <string name="ev_vault_desc">崩塌的石拱門下散落大片金幣，深處還閃耀著一只尚未被觸碰的寶箱。</string>
+    <string name="ev_vault_opt1">深入奪寶（−8 生命 → 獲得 110 金）</string>
+    <string name="ev_vault_opt2">見好就收（安全獲得 55 金）</string>
+
+    <string name="ev_mirror_title">虛空鏡像</string>
+    <string name="ev_mirror_desc">高聳的黑曜石古鏡映出你的秘典，鏡中的書頁竟閃耀著雙倍墨光。</string>
+    <string name="ev_mirror_opt1">凝視鏡面（複製牌組中一張稀有／強化卡）</string>
+    <string name="ev_mirror_opt2">擊碎魔鏡（獲得 1 瓶藥水與 35 金）</string>
+
+    <string name="ev_shadow_title">暗影交易</string>
+    <string name="ev_shadow_desc">黑絨斗篷的神秘商販在黃銅天秤上擺出一件秘寶，只需你割捨些許壽命精粹。</string>
+    <string name="ev_shadow_opt1">簽訂契約（永久 −6 最大生命 → 獲得遺物與 60 金）</string>
+    <string name="ev_shadow_opt2">拒絕並小憩（回復 8 生命）</string>
+
+    <!-- Phase 2 & 3: Hero Classes, Ascension, Boss Relics, Achievements -->
+    <string name="hero_knight_name">餘燼騎士</string>
+    <string name="hero_knight_hint">力量重盾・鳳凰羽</string>
+    <string name="hero_rogue_name">影刃遊俠</string>
+    <string name="hero_rogue_hint">0 費連擊・旅者囊</string>
+    <string name="hero_seer_name">秘儀先知</string>
+    <string name="hero_seer_hint">秘能抽濾・引路燈</string>
+    <string name="ascension_label">進階階梯</string>
+    <string name="ascension_level">Lv.%1$d</string>
+    <string name="ascension_off">一般模式</string>
+    <string name="ascension_locked">首次通關後解鎖進階 Lv.1–10</string>
+    <string name="ascension_desc_0">標準秘塔規則</string>
+    <string name="ascension_desc_1">菁英與首領生命 +15%</string>
+    <string name="ascension_desc_2">全體敵人生命 +12%、首領力量 +1</string>
+    <string name="ascension_desc_3">起始最大生命 −5</string>
+    <string name="ascension_desc_4">所有敵人開場力量 +1</string>
+    <string name="ascension_desc_5">跨章節僅回復 60% 生命</string>
+    <string name="ascension_desc_6">秘術商人售價 +20%</string>
+    <string name="ascension_desc_7">開局牌組附帶 1 張「疑慮」詛咒</string>
+    <string name="ascension_desc_8">菁英與首領開場獲得 8 護甲</string>
+    <string name="ascension_desc_9">每戰第 1 回合少 1 點能量</string>
+    <string name="ascension_desc_10">終極深淵試煉（首領生命額外 +25%）</string>
+    <string name="boss_relic_pick_title">選擇 1 件首領遺物</string>
+    <string name="boss_relic_pick_subtitle">在踏入下一章節前，擇一承接蘊含代價的強大秘寶。</string>
+    <string name="rest_heal_blocked">已遭破誓王冠封印</string>
+    <string name="history_tab_runs">攀塔戰績</string>
+    <string name="history_tab_achievements">成就</string>
+    <string name="ach_progress">已解鎖 %1$d / %2$d</string>
+
+    <string name="ach_first_victory_name">秘塔征服者</string>
+    <string name="ach_first_victory_desc">擊敗灰燼泰坦並征服全部三個章節。</string>
+    <string name="ach_minimalist_name">極簡秘典</string>
+    <string name="ach_minimalist_desc">以 8 張以下牌組成功通關。</string>
+    <string name="ach_untouchable_boss_name">無傷斬首</string>
+    <string name="ach_untouchable_boss_desc">在任意章節首領戰中未損一滴血獲勝。</string>
+    <string name="ach_one_punch_name">一擊破陣</string>
+    <string name="ach_one_punch_desc">單次出牌累計造成 40 點以上傷害。</string>
+    <string name="ach_endless_walker_name">無盡行者</string>
+    <string name="ach_endless_walker_desc">通關後踏入第 4 章以上無盡深淵。</string>
+    <string name="ach_daily_conqueror_name">每日征服者</string>
+    <string name="ach_daily_conqueror_desc">完成一次每日種子試煉通關。</string>
+    <string name="ach_ascension_5_name">高階試煉者</string>
+    <string name="ach_ascension_5_desc">以進階 Lv.5 以上成功通關。</string>
+    <string name="ach_all_heroes_name">三道歸一</string>
+    <string name="ach_all_heroes_desc">使用全部 3 位守望者職業皆至少通關一次。</string>
+    <string name="ach_slayer_100_name">百魔斬</string>
+    <string name="ach_slayer_100_desc">累計擊殺 100 名敵人。</string>
+    <string name="ach_curse_breaker_name">破咒行者</string>
+    <string name="ach_curse_breaker_desc">於商人處成功淨化移除一張詛咒牌。</string>
+
+    <!-- Collectible Grimoire Gallery -->
+    <string name="grimoire_tab_cards_count">卡牌 (%1$d/%2$d)</string>
+    <string name="grimoire_tab_relics_count">遺物 (%1$d/%2$d)</string>
+    <string name="grimoire_tab_foes_count">魔物誌 (%1$d/%2$d)</string>
+    <string name="grimoire_collected_progress">已收集 %1$d / %2$d</string>
+    <string name="grimoire_undiscovered_name">？？？</string>
+    <string name="grimoire_undiscovered_card">於攀塔途中獲得或遇見後解鎖</string>
+    <string name="grimoire_undiscovered_relic">獲得此遺物後永久解鎖</string>
+    <string name="grimoire_undiscovered_foe">於戰鬥遭遇後解鎖油畫鑑賞</string>
+    <string name="grimoire_tap_to_admire">點擊鑑賞全幅油畫</string>
+    <string name="grimoire_view_art">原畫鑑賞</string>
+    <string name="grimoire_view_compare">強化對照</string>
+    <string name="foe_lore_slime">潛伏於古林腐石間的強酸軟泥，會吐出腐蝕黏液削弱護甲。</string>
+    <string name="foe_lore_raider">身穿黑鐵披風的秘塔劫掠者，擅長攻守交替的近身突襲。</string>
+    <string name="foe_lore_bats">棲息於暗廊頂端的魔化蝠群，總以迅捷的連續俯衝撕裂獵物。</string>
+    <string name="foe_lore_cultist">手提餘燼香爐的狂熱信徒，隨著詠唱愈久，力量愈發失控。</string>
+    <string name="foe_lore_knight">身披黑鐵重甲的冷酷騎士，憑厚實格擋與長戟重擊鎮守高層。</string>
+    <string name="foe_lore_witch">操控紫霧咒燈的女巫，善於施加虛弱與易傷瓦解守望者防線。</string>
+    <string name="foe_lore_golem">刻滿金色符文的玄武岩守護者，兼具驚人裝甲與毀滅重拳。</string>
+    <string name="foe_lore_wraith">徘徊於星霜高塔的蒼白怨靈，幽影之觸令敵人戰意衰減。</string>
+    <string name="foe_lore_drake">身纏赤焰鱗甲的幼龍，能吐出熾熱龍息令目標持續灼燒。</string>
+    <string name="foe_lore_sentinel">由秘銀與星能結晶鑄造的古老哨兵，攻守皆極具威脅。</string>
+    <string name="foe_lore_king">第一章首領・受詛咒的骸骨君王。發動強化時會召喚「洞穴蝠群」助戰。</string>
+    <string name="foe_lore_hag">第二章首領・共棲於暗影的雙生巫婆。生命降至 50% 以下將觸發二階段覺醒（回血、增力與護甲）。</string>
+    <string name="foe_lore_titan">第三章首領・熔岩鑄就的遠古泰坦。施放灼燒攻擊時會將「焦炭烙印」詛咒洗入你的棄牌堆。</string>
+</resources>

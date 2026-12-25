@@ -1,0 +1,14 @@
+# Build & IDE artifacts
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+
+# Release signing secrets (NEVER commit!)
+keystore.properties
+signing/
+*.jks
+*.keystore
+*.p12

@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Runeward</string>
+    <string name="app_subtitle">Arcane Grimoire Deckbuilder</string>
+
+    <!-- Navigation & Common -->
+    <string name="action_continue_climb">Continue Climb</string>
+    <string name="action_new_run">Begin New Ascent</string>
+    <string name="action_grimoire">Grimoire</string>
+    <string name="action_rules">Rules</string>
+    <string name="action_history">History</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_back">Back</string>
+    <string name="action_close">Close</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_take">Claim Spoils</string>
+    <string name="action_leave">Leave</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_end_turn">End Turn</string>
+    <string name="action_play_again">Climb Again</string>
+    <string name="action_return_title">Return to Sanctum</string>
+    <string name="action_share_result">Share Run</string>
+
+    <!-- Title & Difficulty -->
+    <string name="diff_easy">Novice</string>
+    <string name="diff_easy_hint">Softer foes</string>
+    <string name="diff_normal">Adept</string>
+    <string name="diff_normal_hint">Intended climb</string>
+    <string name="diff_hard">Ascendant</string>
+    <string name="diff_hard_hint">Tougher foes</string>
+    <string name="title_best_score">Best: %1$d pts</string>
+    <string name="title_no_record">Uncharted</string>
+    <string name="title_saved_badge">Act %1$d · Floor %2$d · %3$d/%4$d HP</string>
+    <string name="title_stats_line">Runs %1$d · Victories %2$d · Slain %3$d</string>
+    <string name="title_overwrite_title">Abandon Saved Climb?</string>
+    <string name="title_overwrite_body">Starting a new run on this difficulty will replace your saved progress at Act %1$d, Floor %2$d.</string>
+
+    <!-- Acts -->
+    <string name="act_label">Act %1$d</string>
+    <string name="act_name_1">Blighted Bog</string>
+    <string name="act_name_2">Arcane Spire</string>
+    <string name="act_name_3">Ash Citadel</string>
+    <string name="floor_label">Floor %1$d/%2$d</string>
+
+    <!-- Node Kinds -->
+    <string name="node_fight">Battle</string>
+    <string name="node_elite">Elite</string>
+    <string name="node_rest">Campfire</string>
+    <string name="node_shop">Merchant</string>
+    <string name="node_chest">Treasure</string>
+    <string name="node_event">Mystery</string>
+    <string name="node_boss">Boss</string>
+
+    <!-- Combat & HUD -->
+    <string name="hud_deck_count">Deck %1$d</string>
+    <string name="hud_draw_pile">Draw %1$d</string>
+    <string name="hud_discard_pile">Discard %1$d</string>
+    <string name="hud_exhaust_pile">Exhaust %1$d</string>
+    <string name="hud_turn_label">Turn %1$d</string>
+    <string name="combat_tap_target">Tap a foe or drag card onto target</string>
+    <string name="combat_tap_confirm">Tap card again or drag up to cast</string>
+    <string name="combat_not_enough_energy">Not enough energy</string>
+    <string name="combat_all_foes">All Foes</string>
+    <string name="card_type_atk">Attack</string>
+    <string name="card_type_skl">Skill</string>
+    <string name="card_type_pow">Power</string>
+    <string name="card_type_curse">Curse</string>
+    <string name="card_exhaust_tag">Once per fight</string>
+    <string name="card_innate_tag">Innate</string>
+    <string name="card_retain_tag">Retain</string>
+    <string name="card_unplayable_tag">Unplayable</string>
+    <string name="card_upgraded_preview">Upgraded Preview</string>
+
+    <!-- Card Effect Lines -->
+    <string name="fx_dmg">Deal %1$d dmg</string>
+    <string name="fx_dmg_multi">Deal %1$d ×%2$d dmg</string>
+    <string name="fx_dmg_aoe">Deal %1$d to all</string>
+    <string name="fx_dmg_aoe_multi">Deal %1$d ×%2$d to all</string>
+    <string name="fx_blk">Gain %1$d Block</string>
+    <string name="fx_burn">Apply %1$d Burn</string>
+    <string name="fx_burn_aoe">Apply %1$d Burn to all</string>
+    <string name="fx_weak">Apply %1$d Weak</string>
+    <string name="fx_weak_aoe">Apply %1$d Weak to all</string>
+    <string name="fx_expo">Apply %1$d Exposed</string>
+    <string name="fx_draw">Draw %1$d</string>
+    <string name="fx_en">+%1$d Energy</string>
+    <string name="fx_heal">Heal %1$d HP</string>
+    <string name="fx_self">Lose %1$d HP</string>
+    <string name="fx_might">+%1$d Might</string>
+    <string name="fx_fort">+%1$d Block each turn</string>
+    <string name="fx_pyre">Burn %1$d all each turn</string>
+    <string name="fx_dmg_from_block">Deal dmg = Block (%1$d)</string>
+    <string name="fx_dmg_from_block_base">Deal dmg = current Block</string>
+    <string name="fx_double_burn">Double foe Burn</string>
+    <string name="fx_trigger_burn">Trigger Burn dmg now</string>
+    <string name="fx_blood_pact">Self-dmg: +%1$d Might, draw 1</string>
+    <string name="fx_momentum">Every 3 cards: +1 En, +%1$d Blk</string>
+    <string name="fx_burn_bonus">If Burning: +%1$d dmg, draw 1</string>
+    <string name="fx_retain_block">Retain Block</string>
+    <string name="fx_execute_double">×2 if ≤50% HP or Exposed</string>
+    <string name="fx_envenom">Attacks add %1$d Burn &amp; %1$d Blk</string>
+    <string name="fx_arcane_flow">Each turn: +%1$d draw, +%2$d Blk</string>
+    <string name="fx_end_turn_burn">In hand at turn end: −%1$d HP</string>
+
+    <!-- Card Names (24) -->
+    <string name="card_strike">Strike</string>
+    <string name="card_guard">Guard</string>
+    <string name="card_ember">Ember</string>
+    <string name="card_cleave">Cleave</string>
+    <string name="card_twin">Twin Cut</string>
+    <string name="card_bash">Bash</string>
+    <string name="card_jab">Jab</string>
+    <string name="card_brace">Brace</string>
+    <string name="card_sidestep">Sidestep</string>
+    <string name="card_insight">Insight</string>
+    <string name="card_surge">Surge</string>
+    <string name="card_hex">Hex</string>
+    <string name="card_inferno">Inferno</string>
+    <string name="card_kindle">Kindle</string>
+    <string name="card_bulwark">Bulwark</string>
+    <string name="card_rage">Rage</string>
+    <string name="card_flurry">Flurry</string>
+    <string name="card_smite">Smite</string>
+    <string name="card_mend">Mend</string>
+    <string name="card_riposte">Riposte</string>
+    <string name="card_blight">Blight</string>
+    <string name="card_reckless">Reckless</string>
+    <string name="card_pyre">Pyre</string>
+    <string name="card_rally">Rally</string>
+    <string name="card_shieldslam">Shield Slam</string>
+    <string name="card_detonate">Detonate</string>
+    <string name="card_bloodpact">Blood Pact</string>
+    <string name="card_bloodlet">Bloodlet</string>
+    <string name="card_momentum">Momentum</string>
+    <string name="card_catalyst">Scorchburst</string>
+    <string name="card_aegis">Aegis Stance</string>
+    <string name="card_execute">Execute</string>
+    <string name="card_phantomstep">Phantom Step</string>
+    <string name="card_backstab">Backstab</string>
+    <string name="card_envenom">Venom Edge</string>
+    <string name="card_starfall">Starfall</string>
+    <string name="card_chronoshift">Chronoshift</string>
+    <string name="card_arcaneflow">Arcane Flow</string>
+    <string name="card_burnscar">Charred Scar</string>
+    <string name="card_doubt">Doubt</string>
+
+    <!-- Foe Names (13) -->
+    <string name="foe_slime">Bog Slime</string>
+    <string name="foe_raider">Raider</string>
+    <string name="foe_bats">Cave Bats</string>
+    <string name="foe_cultist">Cultist</string>
+    <string name="foe_knight">Fallen Knight</string>
+    <string name="foe_witch">Marsh Witch</string>
+    <string name="foe_golem">Stone Golem</string>
+    <string name="foe_wraith">Wraith</string>
+    <string name="foe_drake">Cinder Drake</string>
+    <string name="foe_sentinel">Sentinel</string>
+    <string name="foe_king">The Hollow King</string>
+    <string name="foe_hag">The Twin Hag</string>
+    <string name="foe_titan">The Ash Titan</string>
+
+    <!-- Relic Names & Descriptions (10) -->
+    <string name="relic_whetstone_name">Whetstone</string>
+    <string name="relic_whetstone_desc">Start every fight with +1 Might.</string>
+    <string name="relic_oak_name">Oak Shield</string>
+    <string name="relic_oak_desc">Start every fight with 8 Block.</string>
+    <string name="relic_lantern_name">Lantern</string>
+    <string name="relic_lantern_desc">Gain +1 Energy on your first turn.</string>
+    <string name="relic_satchel_name">Satchel</string>
+    <string name="relic_satchel_desc">Draw 2 extra cards on your first turn.</string>
+    <string name="relic_phoenix_name">Phoenix Feather</string>
+    <string name="relic_phoenix_desc">Heal 6 HP after each victorious fight.</string>
+    <string name="relic_coal_name">Hot Coal</string>
+    <string name="relic_coal_desc">Your cards apply +1 additional Burn.</string>
+    <string name="relic_thorn_name">Thorn Mail</string>
+    <string name="relic_thorn_desc">Whenever a foe hits you, it takes 3 damage.</string>
+    <string name="relic_crown_name">Ember Crown</string>
+    <string name="relic_crown_desc">Gain +1 Energy every turn.</string>
+    <string name="relic_idol_name">Gold Idol</string>
+    <string name="relic_idol_desc">Earn 25% more gold from combat rewards.</string>
+    <string name="relic_hexstone_name">Hexstone</string>
+    <string name="relic_hexstone_desc">All foes start combat with 1 Weak.</string>
+    <string name="relic_oathbreaker_name">Oathbreaker Crown</string>
+    <string name="relic_oathbreaker_desc">+1 Energy every turn and +1 Might, but you can no longer heal at Campfires.</string>
+    <string name="relic_greed_chalice_name">Chalice of Greed</string>
+    <string name="relic_greed_chalice_desc">+1 Energy every turn and +40% gold, but all foes start with +1 Might.</string>
+    <string name="relic_eternal_vault_name">Eternal Vault</string>
+    <string name="relic_eternal_vault_desc">Your Block no longer expires between turns (up to 35 Block retained).</string>
+
+    <!-- Status Tooltips -->
+    <string name="stat_burn_name">Burn</string>
+    <string name="stat_burn_desc">Deals damage equal to stacks at the start of turn, then decreases by 1.</string>
+    <string name="stat_weak_name">Weak</string>
+    <string name="stat_weak_desc">Attacks deal 25% less damage. Decreases by 1 at turn end.</string>
+    <string name="stat_expo_name">Exposed</string>
+    <string name="stat_expo_desc">Takes 50% more attack damage. Decreases by 1 at turn end.</string>
+    <string name="stat_might_name">Might</string>
+    <string name="stat_might_desc">Increases every attack hit by its stacks for the rest of combat.</string>
+    <string name="stat_fort_name">Fortify</string>
+    <string name="stat_fort_desc">Grants Block equal to stacks at the start of every turn.</string>
+    <string name="stat_pyre_name">Pyre</string>
+    <string name="stat_pyre_desc">Applies Burn to all living foes at the start of every turn.</string>
+
+    <!-- Between Fights: Reward / Rest / Shop / Mystery / Result -->
+    <string name="reward_title">Spoils of Battle</string>
+    <string name="reward_gold_banner">+%1$d Gold</string>
+    <string name="reward_pick_card">Choose a Card to Inscribe</string>
+    <string name="reward_chest_hint">Claim your treasure to continue climbing.</string>
+
+    <string name="rest_title">Sanctuary Campfire</string>
+    <string name="rest_subtitle">Tend your wounds or temper a rune card in the embers.</string>
+    <string name="rest_heal_title">Rest by the Fire</string>
+    <string name="rest_heal_desc">Restore %1$d HP (30%% max HP)</string>
+    <string name="rest_upgrade_title">Forge a Rune</string>
+    <string name="rest_upgrade_desc">Permanently upgrade a card in your deck</string>
+    <string name="rest_choose_upgrade">Select a Card to Upgrade</string>
+    <string name="rest_all_upgraded">All cards are already upgraded</string>
+
+    <string name="shop_title">Wandering Merchant</string>
+    <string name="shop_cards_section">Arcane Wares</string>
+    <string name="shop_relic_section">Relic Curio</string>
+    <string name="shop_remove_title">Purge a Card</string>
+    <string name="shop_remove_desc">Remove 1 card from your deck · %1$d Gold</string>
+    <string name="shop_remove_done">Card removal already used here</string>
+    <string name="shop_remove_min">Requires more than 5 cards in deck</string>
+    <string name="shop_choose_remove">Select a Card to Purge</string>
+    <string name="shop_gold_price">%1$d g</string>
+
+    <string name="mystery_title">Fate Unfolds</string>
+    <string name="mystery_gold">You discover a forgotten purse: +60 Gold.</string>
+    <string name="mystery_heal">An ancient healing spring restores +15 HP.</string>
+    <string name="mystery_upgrade">A stray rune flares bright: %1$s is upgraded!</string>
+    <string name="mystery_upgrade_generic">A stray rune flares bright: a card is upgraded!</string>
+    <string name="mystery_relic">A trapped curio! Claimed %1$s at the cost of 8 HP.</string>
+    <string name="mystery_hurt">Loose masonry strikes from above: −6 HP.</string>
+
+    <string name="result_won_title">The Ash Titan Falls</string>
+    <string name="result_won_subtitle">You conquered all three acts of the Spire.</string>
+    <string name="result_lost_title">Fallen in the Climb</string>
+    <string name="result_lost_subtitle">The darkness claimed your flame in Act %1$d.</string>
+    <string name="result_score_total">Final Score</string>
+    <string name="result_new_best">New Record!</string>
+    <string name="result_kills">Foes Slain: %1$d</string>
+    <string name="result_gold">Gold Held: %1$d</string>
+    <string name="result_share_won">Runeward · Conquered all three acts · %1$d pts</string>
+    <string name="result_share_lost">Runeward · Fell in Act %1$d · %2$d pts</string>
+
+    <!-- Deck Inspector & Grimoire -->
+    <string name="inspector_tab_deck">Full Deck</string>
+    <string name="inspector_tab_draw">Draw Pile</string>
+    <string name="inspector_tab_discard">Discard</string>
+    <string name="inspector_tab_exhaust">Exhaust</string>
+    <string name="inspector_empty">No cards in this pile.</string>
+    <string name="grimoire_title">Arcane Grimoire</string>
+    <string name="grimoire_tab_cards">Cards (40)</string>
+    <string name="grimoire_tab_relics">Relics (13)</string>
+    <string name="grimoire_tab_foes">Bestiary (13)</string>
+    <string name="grimoire_show_upgraded">Show Upgraded (+)</string>
+    <string name="grimoire_foe_hp">Base HP: %1$d</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_lang_system">Follow System</string>
+    <string name="settings_lang_zh">繁體中文</string>
+    <string name="settings_lang_en">English</string>
+    <string name="settings_theme">Visual Theme</string>
+    <string name="settings_theme_dark">Obsidian Grimoire</string>
+    <string name="settings_theme_light">Illuminated Parchment</string>
+    <string name="settings_audio_section">Feedback &amp; Comfort</string>
+    <string name="settings_sound">Sound Effects</string>
+    <string name="settings_bgm">Ambient Music (BGM)</string>
+    <string name="settings_haptics">Haptic Feedback</string>
+    <string name="settings_reduced_motion">Reduced Motion</string>
+    <string name="settings_clear_data">Reset All Saves &amp; Records</string>
+    <string name="settings_clear_confirm">All saved climbs and high scores will be permanently erased.</string>
+
+    <!-- Loading / Error States -->
+    <string name="state_loading">Inscribing runes…</string>
+    <string name="state_error_generic">Unable to restore the arcane scroll.</string>
+
+    <!-- Rules & How to Play -->
+    <string name="rules_title">Rules &amp; Guide</string>
+    <string name="rules_sec_climb_title">1. The Three-Act Climb</string>
+    <string name="rules_sec_climb_body">Ascend through 3 Acts of 8 floors each and defeat the Ash Titan on Act 3\'s summit. Floor 7 is always a Campfire before the Boss on Floor 8. Defeating an Act 1 or Act 2 Boss restores 60% of missing HP, grants the Ember Crown (or an unowned relic), and opens the next Act. Your progress auto-saves after every action.</string>
+    <string name="rules_sec_combat_title">2. Combat &amp; Controls</string>
+    <string name="rules_sec_combat_body">• Each turn you gain 3 Energy (more with relics) and draw 5 cards (max 10 in hand).\n• Block absorbs incoming damage and resets at the start of your next turn unless sustained by Fortify.\n• Cast cards by dragging upward (drag onto a foe for single-target cards) or by tapping a card once to inspect and tapping again / tapping a foe to play.\n• Power cards and Exhaust cards trigger once per fight and move to the Exhaust pile.\n• Tap Draw, Discard, Exhaust, or the top Deck counter anytime to inspect piles.</string>
+    <string name="rules_sec_status_title">3. Status Effects</string>
+    <string name="rules_sec_nodes_title">4. Map Nodes &amp; Encounters</string>
+    <string name="rules_node_fight_desc">Standard enemy pack. Awards gold and a 3-card choice.</string>
+    <string name="rules_node_elite_desc" formatted="false">Stronger foes (+50% HP, +25% power). Awards extra gold, rarer cards, and a Relic.</string>
+    <string name="rules_node_rest_desc">Heal 30% of max HP, or permanently upgrade 1 card (scaling numbers ×1.35 rounded up, or +1 Weak/Exposed/Draw/Energy).</string>
+    <string name="rules_node_shop_desc">Buy cards, 1 Relic (150g), 1 Potion (50g), or purge 1 card (75g, requires more than 5 cards in deck).</string>
+    <string name="rules_node_chest_desc">Free gold, a tactical Potion, and an unowned Relic.</string>
+    <string name="rules_node_event_desc">Interactive tarot encounter with 2–3 risk/reward choices (blood rituals, alchemist vials, void mirror, relic bargains).</string>
+    <string name="rules_node_boss_desc">Act guardian: The Hollow King, The Twin Hag, and finally The Ash Titan.</string>
+    <string name="rules_sec_score_title">5. Scoring Formula</string>
+    <string name="rules_sec_score_body">Score = Act × 600 + Floor × 60 + Kills × 20 + Gold + Victory Bonus (5,000 + Remaining HP × 30).</string>
+
+    <!-- Daily Challenge, Endless Mode & History -->
+    <string name="daily_title">Daily Seed Trial</string>
+    <string name="daily_subtitle">%1$s · Same spire for all climbers</string>
+    <string name="daily_best">Today\'s Best: %1$d</string>
+    <string name="daily_cleared">Cleared</string>
+    <string name="daily_resume">Resume Daily</string>
+    <string name="daily_play">Start Trial</string>
+    <string name="endless_cta">Enter Endless Abyss (Act 4+)</string>
+    <string name="endless_badge">Endless</string>
+    <string name="endless_highest">Endless Best: Act %1$d</string>
+    <string name="history_title">Ascent Chronicles</string>
+    <string name="history_empty">No completed climbs yet. Begin your first ascent to record your deck and legacy.</string>
+    <string name="history_won_tag">Victory</string>
+    <string name="history_lost_tag">Fallen</string>
+    <string name="history_daily_tag">Daily</string>
+    <string name="history_act_floor">Act %1$d · Floor %2$d</string>
+    <string name="history_deck_title">Final Deck (%1$d Cards)</string>
+    <string name="history_relics_title">Relics Held (%1$d)</string>
+
+    <!-- Potions (5) -->
+    <string name="potion_belt_title">Potion Belt</string>
+    <string name="potion_use">Drink</string>
+    <string name="potion_discard">Discard</string>
+    <string name="potion_claim">Take Potion</string>
+    <string name="potion_belt_full">Belt Full (3/3)</string>
+    <string name="potion_combat_only">Can only be used during combat.</string>
+    <string name="potion_fire_name">Fire Potion</string>
+    <string name="potion_fire_desc">Deal 20 damage to the targeted foe (0 Energy).</string>
+    <string name="potion_block_name">Ironclad Potion</string>
+    <string name="potion_block_desc">Gain 12 Block immediately.</string>
+    <string name="potion_might_name">Fury Elixir</string>
+    <string name="potion_might_desc">Gain +3 Might for the rest of combat.</string>
+    <string name="potion_swift_name">Quicksilver Vial</string>
+    <string name="potion_swift_desc">Draw 3 cards and gain +1 Energy.</string>
+    <string name="potion_vital_name">Vitality Draught</string>
+    <string name="potion_vital_desc">Restore 20 HP immediately (usable anytime).</string>
+    <string name="shop_potion_section">Alchemical Vial</string>
+
+    <!-- Branching Tarot Events (8) -->
+    <string name="event_banner">Arcane Encounter</string>
+    <string name="ev_blood_altar_title">Altar of Blood</string>
+    <string name="ev_blood_altar_desc">An obsidian altar pulses beneath twin crimson candles, demanding tribute for forgotten power.</string>
+    <string name="ev_blood_altar_opt1">Offer Blood (−12 HP → Upgrade 2 random cards)</string>
+    <string name="ev_blood_altar_opt2">Offer Coin (−50g → Restore 25 HP)</string>
+    <string name="ev_blood_altar_opt3">Step Away (Leave untouched)</string>
+
+    <string name="ev_reliquary_title">Cursed Reliquary</string>
+    <string name="ev_reliquary_desc">A gilded chest bound in thorny chains hums with ancient magic. Its clasp drips dark venom.</string>
+    <string name="ev_reliquary_opt1">Pry Open (−10 HP → Claim an unowned Relic)</string>
+    <string name="ev_reliquary_opt2">Loot Loose Coins (+45 Gold safely)</string>
+
+    <string name="ev_alchemist_title">Wandering Alchemist</string>
+    <string name="ev_alchemist_desc">A hooded apothecary unrolls a velvet sash lined with shimmering glass vials.</string>
+    <string name="ev_alchemist_opt1">Purchase Bundle (−40g → Gain 2 Potions)</string>
+    <string name="ev_alchemist_opt2" formatted="false">Sample Experimental Brew (50% +20 HP &amp; Potion / 50% −8 HP, +6 Max HP)</string>
+    <string name="ev_alchemist_opt3">Decline Politely</string>
+
+    <string name="ev_spring_title">Ancient Healing Spring</string>
+    <string name="ev_spring_desc">Emerald water wells from a rune-etched basin, radiating calm vitality into the gloom.</string>
+    <string name="ev_spring_opt1">Drink Deeply (Restore 30% Max HP)</string>
+    <string name="ev_spring_opt2">Temper Spirit (Gain +8 Max HP &amp; heal 8)</string>
+
+    <string name="ev_forge_title">Ember Forge</string>
+    <string name="ev_forge_desc">A spectral anvil glows white-hot in an abandoned chamber. Sparks leap eagerly toward your deck.</string>
+    <string name="ev_forge_opt1">Baptize in Flame (−6 HP → Upgrade 2 random cards)</string>
+    <string name="ev_forge_opt2">Careful Tempering (Upgrade 1 random card safely)</string>
+
+    <string name="ev_vault_title">Sunken Vault</string>
+    <string name="ev_vault_desc">Gold coins spill from a collapsing archway. Deeper inside gleams an untouched coffer.</string>
+    <string name="ev_vault_opt1">Reach Deep (−8 HP → +110 Gold)</string>
+    <string name="ev_vault_opt2">Gather Safely (+55 Gold)</string>
+
+    <string name="ev_mirror_title">Mirror of the Void</string>
+    <string name="ev_mirror_desc">A tall obsidian mirror reflects your grimoire — yet the reflected pages shimmer with doubled ink.</string>
+    <string name="ev_mirror_opt1">Gaze Within (Duplicate a rare/upgraded card into your deck)</string>
+    <string name="ev_mirror_opt2">Shatter the Glass (+1 Potion &amp; +35 Gold)</string>
+
+    <string name="ev_shadow_title">Shadow Bargain</string>
+    <string name="ev_shadow_desc">A velvet-cloaked figure offers a gleaming relic on a brass scale, asking only for a sliver of your lifespan.</string>
+    <string name="ev_shadow_opt1">Seal the Pact (−6 Max HP → Claim a Relic &amp; +60 Gold)</string>
+    <string name="ev_shadow_opt2">Refuse &amp; Rest (+8 HP)</string>
+
+    <!-- Phase 2 & 3: Hero Classes, Ascension, Boss Relics, Achievements -->
+    <string name="hero_knight_name">Ember Knight</string>
+    <string name="hero_knight_hint">Might &amp; Shield · Phoenix</string>
+    <string name="hero_rogue_name">Shadow Rogue</string>
+    <string name="hero_rogue_hint">0-Cost Combo · Satchel</string>
+    <string name="hero_seer_name">Arcane Seer</string>
+    <string name="hero_seer_hint">Energy &amp; Draw · Lantern</string>
+    <string name="ascension_label">Ascension</string>
+    <string name="ascension_level">Lv.%1$d</string>
+    <string name="ascension_off">Ascension Off</string>
+    <string name="ascension_locked">Win a run to unlock Ascension Lv.1–10</string>
+    <string name="ascension_desc_0">Standard Spire rules</string>
+    <string name="ascension_desc_1">Elites &amp; Bosses +15% HP</string>
+    <string name="ascension_desc_2">Foes +12% HP, Bosses +1 Might</string>
+    <string name="ascension_desc_3">Start with −5 Max HP</string>
+    <string name="ascension_desc_4">All enemies gain +1 Might</string>
+    <string name="ascension_desc_5">Heal only 60% between Acts</string>
+    <string name="ascension_desc_6">Merchant prices +20%</string>
+    <string name="ascension_desc_7">Start run with a Doubt Curse</string>
+    <string name="ascension_desc_8">Elites &amp; Bosses start with 8 Block</string>
+    <string name="ascension_desc_9">Start with 1 less Energy on Turn 1</string>
+    <string name="ascension_desc_10">Maximum Spire torment (+25% Boss HP)</string>
+    <string name="boss_relic_pick_title">Choose 1 Boss Relic</string>
+    <string name="boss_relic_pick_subtitle">Claim one cursed artifact of immense power before ascending.</string>
+    <string name="rest_heal_blocked">Sealed by Oathbreaker Crown</string>
+    <string name="history_tab_runs">Chronicles</string>
+    <string name="history_tab_achievements">Achievements</string>
+    <string name="ach_progress">Unlocked %1$d / %2$d</string>
+
+    <string name="ach_first_victory_name">Spire Conqueror</string>
+    <string name="ach_first_victory_desc">Defeat The Ash Titan and conquer all three acts.</string>
+    <string name="ach_minimalist_name">Minimalist Grimoire</string>
+    <string name="ach_minimalist_desc">Win a run with 8 or fewer cards in your deck.</string>
+    <string name="ach_untouchable_boss_name">Untouchable</string>
+    <string name="ach_untouchable_boss_desc">Defeat any Act Boss without losing a single HP.</string>
+    <string name="ach_one_punch_name">Overwhelming Strike</string>
+    <string name="ach_one_punch_desc">Deal 40 or more damage from a single card play.</string>
+    <string name="ach_endless_walker_name">Abyss Walker</string>
+    <string name="ach_endless_walker_desc">Enter Endless Ascension and fight in Act 4 or beyond.</string>
+    <string name="ach_daily_conqueror_name">Daily Champion</string>
+    <string name="ach_daily_conqueror_desc">Conquer a Daily Seed Trial.</string>
+    <string name="ach_ascension_5_name">Ascendant Adept</string>
+    <string name="ach_ascension_5_desc">Win a run at Ascension Lv.5 or higher.</string>
+    <string name="ach_all_heroes_name">Trinity of Runes</string>
+    <string name="ach_all_heroes_desc">Win at least once with all 3 Warden classes.</string>
+    <string name="ach_slayer_100_name">Century Slayer</string>
+    <string name="ach_slayer_100_desc">Defeat 100 foes across all climbs.</string>
+    <string name="ach_curse_breaker_name">Curse Breaker</string>
+    <string name="ach_curse_breaker_desc">Purge a Curse card at a Merchant.</string>
+
+    <!-- Collectible Grimoire Gallery -->
+    <string name="grimoire_tab_cards_count">Cards (%1$d/%2$d)</string>
+    <string name="grimoire_tab_relics_count">Relics (%1$d/%2$d)</string>
+    <string name="grimoire_tab_foes_count">Bestiary (%1$d/%2$d)</string>
+    <string name="grimoire_collected_progress">Collected %1$d / %2$d</string>
+    <string name="grimoire_undiscovered_name">\???</string>
+    <string name="grimoire_undiscovered_card">Encounter in the Spire to unlock</string>
+    <string name="grimoire_undiscovered_relic">Obtain this relic in a run to unlock</string>
+    <string name="grimoire_undiscovered_foe">Encounter in combat to unlock artwork</string>
+    <string name="grimoire_tap_to_admire">Tap to admire artwork</string>
+    <string name="grimoire_view_art">Artwork</string>
+    <string name="grimoire_view_compare">Compare +</string>
+    <string name="foe_lore_slime">An acidic ooze seeping through the moss-choked stones of the lower Spire.</string>
+    <string name="foe_lore_raider">A masked cutthroat who alternates swift strikes with iron-bound guard.</string>
+    <string name="foe_lore_bats">A chittering swarm that strikes twice in rapid succession from the rafters.</string>
+    <string name="foe_lore_cultist">A lantern-bearing zealot whose dark chants grow deadlier every turn.</string>
+    <string name="foe_lore_knight">A black-iron bulwark guarding the upper halls with crushing halberd blows.</string>
+    <string name="foe_lore_witch">A coven hexer who weaves Weak and Exposed curses to shatter defenses.</string>
+    <string name="foe_lore_golem">An ancient basalt sentinel animated by gilded runes and heavy armor.</string>
+    <string name="foe_lore_wraith">A frost-veiled apparition whose spectral touch drains warmth and strength.</string>
+    <string name="foe_lore_drake">An ember-scaled wyrmling that ignites the battlefield with searing breath.</string>
+    <string name="foe_lore_sentinel">A gilded arcane construct powered by twin crystalline cores.</string>
+    <string name="foe_lore_king">Act I Boss · Sovereign of the Hollow Throne. Summons Cave Bats when rallying its power.</string>
+    <string name="foe_lore_hag">Act II Boss · Conjoined witches of amethyst fire. Awakens at ≤50% HP with healing, Might, and Block.</string>
+    <string name="foe_lore_titan">Act III Boss · Colossal volcanic furnace. Brands your discard pile with Burnscar curses on flame attacks.</string>
+</resources>
