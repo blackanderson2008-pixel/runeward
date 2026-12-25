@@ -27,14 +27,18 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -52,6 +56,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -63,6 +68,7 @@ import com.jchuang1977.runeward.domain.model.FoeState
 import com.jchuang1977.runeward.domain.model.RunState
 import com.jchuang1977.runeward.ui.assets.RunewardAssets
 import com.jchuang1977.runeward.ui.assets.StatusKind
+import com.jchuang1977.runeward.ui.screens.run.FloatingFoeHit
 import com.jchuang1977.runeward.ui.theme.RunewardTheme
 import kotlin.math.roundToInt
 
@@ -74,22 +80,25 @@ fun FoeStageCard(
     totalFoes: Int,
     isTargeted: Boolean,
     hitNonce: Int,
-    floatingDamageText: String?,
+    floatingHit: FloatingFoeHit?,
     onSelect: () -> Unit,
     onStatusClick: (StatusKind) -> Unit,
     onCenterMeasured: (androidx.compose.ui.geometry.Offset) -> Unit,
+    maxStageHeight: Dp = 240.dp,
     modifier: Modifier = Modifier
 ) {
     val palette = RunewardTheme.palette
     val reducedMotion = RunewardTheme.reducedMotion
     val context = LocalContext.current
     val isBoss = GameCatalog.foeDef(foe.kind).isBoss
-    val portraitSize = when {
-        isBoss -> 156.dp
-        totalFoes == 1 -> 136.dp
-        totalFoes == 2 -> 114.dp
+    val preferredPortraitSize = when {
+        isBoss -> 152.dp
+        totalFoes == 1 -> 132.dp
+        totalFoes == 2 -> 112.dp
         else -> 94.dp
     }
+    // Always reserve enough vertical space for Intent pill + HP bar + Name + Status row
+    val portraitSize = (maxStageHeight - 92.dp).coerceIn(58.dp, preferredPortraitSize)
 
     // Idle breathing bob
     val bobY = if (!reducedMotion && foe.isAlive) {
@@ -116,6 +125,8 @@ fun FoeStageCard(
         }
     }
 
+    var showIntentDialog by remember { mutableStateOf(false) }
+
     val move = RunewardEngine.intent(foe)
     val intentVisual = when (move) {
         is FoeMove.Attack -> {
@@ -125,11 +136,22 @@ fun FoeStageCard(
         }
         is FoeMove.Block -> {
             val blk = RunewardEngine.previewFoeBlock(foe, move)
-            Triple(R.drawable.ic_shield, palette.sklGlow, "+$blk")
+            Triple(R.drawable.ic_shield, palette.sklGlow, context.getString(R.string.intent_block_short, blk))
         }
-        is FoeMove.Buff -> Triple(R.drawable.ic_stat_might, palette.mightRed, "+${move.might}")
-        is FoeMove.Weak -> Triple(R.drawable.ic_stat_weak, palette.weakLime, "${move.stacks}")
-        is FoeMove.Burn -> Triple(R.drawable.ic_stat_burn, palette.burnOrange, "${move.stacks}")
+        is FoeMove.Buff -> Triple(R.drawable.ic_stat_might, palette.mightRed, context.getString(R.string.intent_buff_short, move.might))
+        is FoeMove.Weak -> Triple(R.drawable.ic_stat_weak, palette.weakLime, context.getString(R.string.intent_weak_short, move.stacks))
+        is FoeMove.Burn -> Triple(R.drawable.ic_stat_burn, palette.burnOrange, context.getString(R.string.intent_burn_short, move.stacks))
+    }
+    val intentDetailText = when (move) {
+        is FoeMove.Attack -> {
+            val dmg = RunewardEngine.previewFoeAttackDamage(run, foe, move)
+            if (move.hits > 1) context.getString(R.string.intent_desc_atk_multi, dmg, move.hits)
+            else context.getString(R.string.intent_desc_atk, dmg)
+        }
+        is FoeMove.Block -> context.getString(R.string.intent_desc_block, RunewardEngine.previewFoeBlock(foe, move))
+        is FoeMove.Buff -> context.getString(R.string.intent_desc_buff, move.might)
+        is FoeMove.Weak -> context.getString(R.string.intent_desc_weak, move.stacks)
+        is FoeMove.Burn -> context.getString(R.string.intent_desc_burn, move.stacks)
     }
 
     Column(
@@ -149,15 +171,16 @@ fun FoeStageCard(
             .padding(horizontal = 4.dp, vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Intent Pill
+        // Intent Pill (tap for clear explanation of next enemy action)
         if (foe.isAlive) {
             Surface(
+                onClick = { showIntentDialog = true },
                 shape = RoundedCornerShape(14.dp),
                 color = Color(0xE6100C1A),
                 border = BorderStroke(1.2.dp, intentVisual.second.copy(alpha = 0.85f))
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
@@ -165,12 +188,13 @@ fun FoeStageCard(
                         painter = painterResource(id = intentVisual.first),
                         contentDescription = null,
                         tint = intentVisual.second,
-                        modifier = Modifier.size(14.dp)
+                        modifier = Modifier.size(13.dp)
                     )
                     Text(
                         text = intentVisual.third,
-                        style = MaterialTheme.typography.labelMedium,
-                        color = intentVisual.second
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = intentVisual.second,
+                        maxLines = 1
                     )
                 }
             }
@@ -178,7 +202,7 @@ fun FoeStageCard(
             Spacer(modifier = Modifier.height(26.dp))
         }
 
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(4.dp))
 
         // Portrait + Targeting Magic Ring + Floating Damage
         Box(
@@ -230,76 +254,134 @@ fun FoeStageCard(
                 )
             }
 
-            // Floating Hit Number
-            if (floatingDamageText != null) {
+            // Floating Hit / Block Absorbed Number
+            if (floatingHit != null) {
+                val fullyBlocked = floatingHit.hpLost <= 0 && floatingHit.blockAbsorbed > 0
+                val badgeBorder = if (fullyBlocked) palette.sklGlow else palette.goldHighlight
+                val badgeBg = if (fullyBlocked) Color(0xE60B1E38) else Color(0xDD1A0A0E)
                 Surface(
                     shape = RoundedCornerShape(10.dp),
-                    color = Color(0xDD1A0A0E),
-                    border = BorderStroke(1.dp, palette.goldHighlight),
+                    color = badgeBg,
+                    border = BorderStroke(1.2.dp, badgeBorder),
                     modifier = Modifier
                         .align(Alignment.TopCenter)
                         .offset(y = (-6).dp)
                 ) {
-                    Text(
-                        text = floatingDamageText,
-                        style = MaterialTheme.typography.titleMedium.copy(fontSize = 16.sp),
-                        color = palette.goldHighlight,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
-                    )
+                    Row(
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        if (fullyBlocked) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.ic_shield),
+                                contentDescription = null,
+                                tint = palette.sklGlow,
+                                modifier = Modifier.size(13.dp)
+                            )
+                            Text(
+                                text = context.getString(R.string.combat_blocked_float, floatingHit.blockAbsorbed),
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                color = Color(0xFFBAE6FD)
+                            )
+                        } else {
+                            Text(
+                                text = "-${floatingHit.hpLost}",
+                                style = MaterialTheme.typography.titleMedium.copy(fontSize = 16.sp),
+                                color = palette.goldHighlight
+                            )
+                            if (floatingHit.blockAbsorbed > 0) {
+                                Icon(
+                                    painter = painterResource(id = R.drawable.ic_shield),
+                                    contentDescription = null,
+                                    tint = palette.sklGlow,
+                                    modifier = Modifier.size(11.dp)
+                                )
+                                Text(
+                                    text = "-${floatingHit.blockAbsorbed}",
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                    color = Color(0xFFBAE6FD)
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }
 
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(4.dp))
 
-        // HP Bar with optional Block Shield
+        // HP Bar with distinct glowing Active Block Shield Badge
         val hpFraction = if (foe.maxHp > 0) (foe.hp.toFloat() / foe.maxHp.toFloat()).coerceIn(0f, 1f) else 0f
-        Box(
-            modifier = Modifier
-                .width((portraitSize + 8.dp).coerceAtMost(142.dp))
-                .height(16.dp)
-                .clip(RoundedCornerShape(8.dp))
-                .background(Color(0xCC0A0810))
-                .border(1.dp, if (foe.block > 0) palette.sklGlow else palette.outline, RoundedCornerShape(8.dp)),
-            contentAlignment = Alignment.Center
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             Box(
                 modifier = Modifier
-                    .fillMaxWidth(hpFraction)
-                    .height(16.dp)
-                    .align(Alignment.CenterStart)
-                    .background(
-                        Brush.horizontalGradient(
-                            colors = listOf(Color(0xFF991B1B), palette.hpRed)
-                        )
-                    )
-            )
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    .width((portraitSize + if (foe.block > 0) 0.dp else 14.dp).coerceIn(72.dp, 132.dp))
+                    .height(18.dp)
+                    .clip(RoundedCornerShape(9.dp))
+                    .background(Color(0xDD0A0810))
+                    .border(
+                        width = if (foe.block > 0) 1.5.dp else 1.dp,
+                        color = if (foe.block > 0) palette.sklGlow else palette.outline,
+                        shape = RoundedCornerShape(9.dp)
+                    ),
+                contentAlignment = Alignment.Center
             ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth(hpFraction)
+                        .height(18.dp)
+                        .align(Alignment.CenterStart)
+                        .background(
+                            Brush.horizontalGradient(
+                                colors = listOf(Color(0xFF991B1B), palette.hpRed)
+                            )
+                        )
+                )
                 Text(
                     text = "${foe.hp}/${foe.maxHp}",
-                    style = MaterialTheme.typography.labelSmall,
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold
+                    ),
                     color = Color.White
                 )
-                if (foe.block > 0) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_shield),
-                        contentDescription = null,
-                        tint = palette.sklGlow,
-                        modifier = Modifier.size(10.dp)
-                    )
-                    Text(
-                        text = "${foe.block}",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = Color(0xFFBAE6FD)
-                    )
+            }
+
+            if (foe.block > 0) {
+                Surface(
+                    shape = RoundedCornerShape(9.dp),
+                    color = palette.sklDeep,
+                    border = BorderStroke(1.2.dp, palette.sklGlow)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(2.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.ic_shield),
+                            contentDescription = null,
+                            tint = palette.sklGlow,
+                            modifier = Modifier.size(11.dp)
+                        )
+                        Text(
+                            text = "${foe.block}",
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold
+                            ),
+                            color = Color.White
+                        )
+                    }
                 }
             }
         }
 
-        Spacer(modifier = Modifier.height(3.dp))
+        Spacer(modifier = Modifier.height(2.dp))
 
         // Foe Name
         Text(
@@ -316,6 +398,43 @@ fun FoeStageCard(
             stats = foe.stats,
             onStatusClick = onStatusClick,
             modifier = Modifier.padding(top = 3.dp)
+        )
+    }
+
+    if (showIntentDialog) {
+        AlertDialog(
+            onDismissRequest = { showIntentDialog = false },
+            containerColor = palette.surfaceSlate,
+            title = {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Icon(
+                        painter = painterResource(id = intentVisual.first),
+                        contentDescription = null,
+                        tint = intentVisual.second,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Text(
+                        text = "${context.getString(RunewardAssets.foeNameRes(foe.kind))} · ${context.getString(R.string.intent_dialog_title)}",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = intentVisual.second
+                    )
+                }
+            },
+            text = {
+                Text(
+                    text = intentDetailText,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textPrimary
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { showIntentDialog = false }) {
+                    Text(context.getString(R.string.action_close), color = palette.goldHighlight)
+                }
+            }
         )
     }
 }

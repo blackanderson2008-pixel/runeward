@@ -237,26 +237,26 @@ fun TitleContent(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(34.dp))
+                Spacer(modifier = Modifier.height(16.dp))
 
                 // Emblem Crest + Gilded Title
                 Surface(
                     shape = CircleShape,
                     color = palette.surfaceSlate.copy(alpha = 0.85f),
                     border = BorderStroke(2.dp, palette.gildedGold),
-                    modifier = Modifier.size(74.dp)
+                    modifier = Modifier.size(62.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
                             painter = painterResource(id = R.drawable.ic_shield),
                             contentDescription = null,
                             tint = palette.goldHighlight,
-                            modifier = Modifier.size(40.dp)
+                            modifier = Modifier.size(34.dp)
                         )
                     }
                 }
 
-                Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
                 Text(
                     text = context.getString(R.string.app_name),

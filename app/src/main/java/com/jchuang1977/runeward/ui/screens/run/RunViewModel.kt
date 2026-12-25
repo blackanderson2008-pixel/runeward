@@ -37,6 +37,11 @@ data class MysteryNotice(
     val upgradedCardId: String? = null
 )
 
+data class FloatingFoeHit(
+    val hpLost: Int = 0,
+    val blockAbsorbed: Int = 0
+)
+
 data class RunUiState(
     val isLoading: Boolean = true,
     val errorMessage: String? = null,
@@ -44,7 +49,7 @@ data class RunUiState(
     val selectedHandIndex: Int? = null,
     val selectedTargetIndex: Int = 0,
     val foeHitNonces: Map<Int, Int> = emptyMap(),
-    val floatingFoeDamage: Map<Int, String> = emptyMap(),
+    val floatingFoeDamage: Map<Int, FloatingFoeHit> = emptyMap(),
     val playerHitNonce: Int = 0,
     val floatingPlayerDelta: String? = null,
     val activeVfx: CombatVfxTrigger? = null,
@@ -375,7 +380,7 @@ class RunViewModel(
 
     private fun applyResult(result: ActionResult, vfx: CombatVfxTrigger? = null) {
         val nextRun = result.state
-        val dmgByFoe = mutableMapOf<Int, Int>()
+        val hitByFoe = mutableMapOf<Int, FloatingFoeHit>()
         var playerHpLost = 0
         var playerHealed = 0
         var mystery: MysteryNotice? = null
@@ -411,7 +416,11 @@ class RunViewModel(
                 is CombatEvent.FoeDamaged -> {
                     val total = ev.hpLost + ev.blockAbsorbed
                     if (total > 0) {
-                        dmgByFoe[ev.foeIndex] = (dmgByFoe[ev.foeIndex] ?: 0) + ev.hpLost
+                        val prev = hitByFoe[ev.foeIndex] ?: FloatingFoeHit()
+                        hitByFoe[ev.foeIndex] = FloatingFoeHit(
+                            hpLost = prev.hpLost + ev.hpLost,
+                            blockAbsorbed = prev.blockAbsorbed + ev.blockAbsorbed
+                        )
                         audioEngine?.play(SoundEffect.HIT_FOE)
                     }
                 }
@@ -440,10 +449,10 @@ class RunViewModel(
         }
 
         val currentNonces = _uiState.value.foeHitNonces.toMutableMap()
-        val floatingFoes = mutableMapOf<Int, String>()
-        dmgByFoe.forEach { (idx, dmg) ->
+        val floatingFoes = mutableMapOf<Int, FloatingFoeHit>()
+        hitByFoe.forEach { (idx, hit) ->
             currentNonces[idx] = (currentNonces[idx] ?: 0) + 1
-            if (dmg > 0) floatingFoes[idx] = "-$dmg"
+            if (hit.hpLost > 0 || hit.blockAbsorbed > 0) floatingFoes[idx] = hit
         }
         val playerDelta = when {
             playerHpLost > 0 -> "-$playerHpLost"

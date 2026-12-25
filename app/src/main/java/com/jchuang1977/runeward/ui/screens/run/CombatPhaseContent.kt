@@ -127,39 +127,48 @@ fun CombatPhaseContent(
 
     val activeTargetIndex = hoveredFoeIndex ?: state.selectedTargetIndex
 
-    Box(
+    BoxWithConstraints(
         modifier = modifier
             .fillMaxSize()
             .onGloballyPositioned { rootTopLeft = it.positionInRoot() }
     ) {
+        val isCompactHeight = maxHeight < 560.dp
+
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 12.dp, vertical = 6.dp),
+                .padding(horizontal = 12.dp, vertical = if (isCompactHeight) 4.dp else 6.dp),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-            // 1. Foe Arena Stage
-            Row(
+            // 1. Foe Arena Stage (measures available height so HP bar & name are NEVER clipped)
+            BoxWithConstraints(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1.05f),
-                horizontalArrangement = Arrangement.SpaceEvenly,
-                verticalAlignment = Alignment.CenterVertically
+                contentAlignment = Alignment.Center
             ) {
-                fight.foes.forEachIndexed { idx, foe ->
-                    FoeStageCard(
-                        run = run,
-                        foe = foe,
-                        foeIndex = idx,
-                        totalFoes = fight.foes.size,
-                        isTargeted = idx == activeTargetIndex && (state.selectedHandIndex != null || draggingIndex != null || fight.foes.count { it.isAlive } > 1),
-                        hitNonce = state.foeHitNonces[idx] ?: 0,
-                        floatingDamageText = state.floatingFoeDamage[idx],
-                        onSelect = { onSelectTarget(idx) },
-                        onStatusClick = onStatusClick,
-                        onCenterMeasured = { center -> foeCenters[idx] = center },
-                        modifier = Modifier.weight(1f)
-                    )
+                val stageHeight = maxHeight
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceEvenly,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    fight.foes.forEachIndexed { idx, foe ->
+                        FoeStageCard(
+                            run = run,
+                            foe = foe,
+                            foeIndex = idx,
+                            totalFoes = fight.foes.size,
+                            isTargeted = idx == activeTargetIndex && (state.selectedHandIndex != null || draggingIndex != null || fight.foes.count { it.isAlive } > 1),
+                            hitNonce = state.foeHitNonces[idx] ?: 0,
+                            floatingHit = state.floatingFoeDamage[idx],
+                            onSelect = { onSelectTarget(idx) },
+                            onStatusClick = onStatusClick,
+                            onCenterMeasured = { center -> foeCenters[idx] = center },
+                            maxStageHeight = stageHeight,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
                 }
             }
 
@@ -173,7 +182,7 @@ fun CombatPhaseContent(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                        .padding(horizontal = 12.dp, vertical = if (isCompactHeight) 6.dp else 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
@@ -306,7 +315,7 @@ fun CombatPhaseContent(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(22.dp),
+                    .height(if (isCompactHeight) 16.dp else 22.dp),
                 contentAlignment = Alignment.Center
             ) {
                 val selectedIdx = state.selectedHandIndex
@@ -330,7 +339,7 @@ fun CombatPhaseContent(
             BoxWithConstraints(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(186.dp)
+                    .height(if (isCompactHeight) 160.dp else 186.dp)
             ) {
                 val n = fight.hand.size
                 val cardW = TarotCardSize.HAND.width
@@ -356,9 +365,9 @@ fun CombatPhaseContent(
 
                     val liftY by animateDpAsState(
                         targetValue = when {
-                            isDragging -> (-32).dp
-                            isSelected -> (-24).dp
-                            else -> fanArcDrop + 16.dp
+                            isDragging -> if (isCompactHeight) (-22).dp else (-32).dp
+                            isSelected -> if (isCompactHeight) (-16).dp else (-24).dp
+                            else -> fanArcDrop + if (isCompactHeight) 6.dp else 16.dp
                         },
                         animationSpec = tween(160),
                         label = "card_lift_$idx"
